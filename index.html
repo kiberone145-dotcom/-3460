@@ -1,235 +1,504 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Максим | AI & Frontend Developer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для самой любимой мамы ❤️</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap');
 
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-  </style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-  <link rel="stylesheet" href="style.css" />
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff0f5, #fce1ec, #fff6f0);
+    font-family: 'Montserrat', sans-serif;
+    color: #754457;
+    overflow-x: hidden;
+}
+
+/* Фон */
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    color: #f3a9c4;
+    opacity: 0.35;
+    animation: float 12s infinite ease-in-out;
+}
+
+.heart:nth-child(1) {
+    top: 10%;
+    left: 8%;
+    font-size: 35px;
+}
+
+.heart:nth-child(2) {
+    top: 70%;
+    left: 15%;
+    font-size: 25px;
+    animation-delay: 3s;
+}
+
+.heart:nth-child(3) {
+    top: 20%;
+    right: 10%;
+    font-size: 45px;
+    animation-delay: 5s;
+}
+
+.heart:nth-child(4) {
+    bottom: 10%;
+    right: 12%;
+    font-size: 32px;
+    animation-delay: 2s;
+}
+
+.heart:nth-child(5) {
+    top: 50%;
+    right: 5%;
+    font-size: 20px;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-25px) rotate(10deg); }
+}
+
+/* Начальный экран */
+.welcome {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome .flower {
+    font-size: 80px;
+    animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.welcome h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 9vw, 100px);
+    color: #c65f87;
+    margin: 20px 0;
+    text-shadow: 0 5px 20px #f4cada;
+}
+
+.welcome p {
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: #9d687f;
+    margin-bottom: 35px;
+}
+
+.open-button {
+    padding: 17px 38px;
+    border: 1px solid #e8a6bd;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #eaa5bf, #d7799e);
+    color: white;
+    font-size: 15px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px #e7a8c080;
+    transition: 0.4s;
+}
+
+.open-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px #d7799e80;
+}
+
+/* Открытка */
+.card-section {
+    display: none;
+    padding: 60px 20px 100px;
+    position: relative;
+    z-index: 1;
+}
+
+.card-section.show {
+    display: block;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    max-width: 850px;
+    margin: auto;
+    padding: 60px 55px;
+    text-align: center;
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 35px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 70px rgba(191, 107, 142, 0.15);
+    position: relative;
+}
+
+.card::before,
+.card::after {
+    content: "✿";
+    position: absolute;
+    color: #e8a4bc;
+    font-size: 45px;
+}
+
+.card::before {
+    top: 20px;
+    left: 25px;
+}
+
+.card::after {
+    bottom: 20px;
+    right: 25px;
+}
+
+.top-decoration {
+    font-size: 35px;
+    margin-bottom: 20px;
+    letter-spacing: 10px;
+}
+
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 7vw, 75px);
+    color: #c65f87;
+    margin-bottom: 15px;
+}
+
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 4vw, 38px);
+    color: #94516c;
+    margin-bottom: 35px;
+}
+
+.divider {
+    color: #e6a0ba;
+    font-size: 25px;
+    margin: 25px 0;
+}
+
+.message {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    line-height: 2;
+    color: #765265;
+    text-align: left;
+}
+
+.message p {
+    margin-bottom: 20px;
+}
+
+.highlight {
+    color: #c45f88;
+    font-style: italic;
+}
+
+.quote {
+    background: linear-gradient(135deg, #fff0f5, #fce3ec);
+    padding: 30px;
+    border-radius: 20px;
+    margin: 35px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-style: italic;
+    color: #bd658b;
+    line-height: 1.8;
+}
+
+.signature {
+    margin-top: 40px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #c65f87;
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #b9899e;
+}
+
+/* Кнопка */
+.love-button {
+    margin-top: 40px;
+    background: transparent;
+    border: 1px solid #e6a0ba;
+    border-radius: 30px;
+    padding: 13px 25px;
+    color: #c45f88;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.love-button:hover {
+    background: #f9dfeb;
+    transform: scale(1.05);
+}
+
+/* Летающие сердечки */
+.flying-heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    animation: fly 4s linear forwards;
+    pointer-events: none;
+    z-index: 999;
+}
+
+@keyframes fly {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Мобильная версия */
+@media (max-width: 600px) {
+    .card {
+        padding: 45px 25px;
+    }
+
+    .message {
+        font-size: 17px;
+        line-height: 1.8;
+    }
+
+    .quote {
+        font-size: 19px;
+        padding: 20px;
+    }
+
+    .welcome p {
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-  <!-- LOADING SCREEN -->
-  <div class="loader">
-    <div class="loader-content">
-      <div class="loader-circle"></div>
-      <h2>Загрузка портфолио...</h2>
-    </div>
-  </div>
+<div class="background">
+    <div class="heart">♡</div>
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+    <div class="heart">♥</div>
+    <div class="heart">♡</div>
+</div>
 
-  <!-- CUSTOM CURSOR -->
-  <div class="cursor"></div>
-  <div class="cursor-blur"></div>
+<!-- Начальная страница -->
+<section class="welcome" id="welcome">
 
-  <!-- BACKGROUND -->
-  <div class="background">
-    <div class="gradient"></div>
-    <div class="grid"></div>
-    <div class="glow glow-1"></div>
-    <div class="glow glow-2"></div>
-  </div>
+    <div class="flower">🌷</div>
 
-  <!-- NAVBAR -->
-  <header class="navbar">
-    <div class="logo">MAXIM.dev</div>
+    <h1>Для самой любимой</h1>
 
-    <nav>
-      <a href="#skills">Навыки</a>
-      <a href="#about">Обо мне</a>
-      <a href="#contacts">Контакты</a>
-    </nav>
-  </header>
+    <p>С любовью, нежностью и благодарностью...</p>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-content reveal">
-      <p class="hero-subtitle">Frontend • AI • Vibe Coding</p>
+    <button class="open-button" onclick="openCard()">
+        Открыть поздравление 💗
+    </button>
 
-      <h1>
-        Привет, я
-        <span>Руснак Максим</span>
-      </h1>
+</section>
 
-      <h2 class="typing-text"></h2>
+<!-- Поздравление -->
+<section class="card-section" id="cardSection">
 
-      <p class="hero-description">
-        Я школьник-программист, изучаю современные технологии,
-        AI-инжиниринг и создаю собственные проекты.
-      </p>
+    <div class="card">
 
-      <div class="hero-buttons">
-        <a href="#skills" class="btn primary">
-          Мои проекты
-        </a>
+        <div class="top-decoration">🌸 ✨ 🌸</div>
 
-        <a href="#contacts" class="btn secondary">
-          Связаться
-        </a>
-      </div>
-    </div>
+        <h1 class="title">С праздником, мама!</h1>
 
-    <div class="hero-card reveal">
-      <div class="glass-card">
-        <div class="card-glow"></div>
+        <h2 class="name">Ротарь Наталья Николаевна</h2>
 
-        <h3>AI / Frontend Dev</h3>
+        <div class="divider">♡ ───── ♡</div>
 
-        <div class="mini-stats">
-          <div>
-            <span>6+</span>
-            <p>Навыков</p>
-          </div>
+        <div class="message">
 
-          <div>
-            <span>∞</span>
-            <p>Идей</p>
-          </div>
+            <p>
+                Мамочка, моя родная, любимая и самая дорогая!
+            </p>
 
-          <div>
-            <span>24/7</span>
-            <p>Развитие</p>
-          </div>
+            <p>
+                Сегодня мне хочется сказать тебе самые важные слова,
+                которые порой так трудно выразить вслух.
+                <span class="highlight">
+                Спасибо тебе за то, что ты есть.
+                </span>
+                За твою любовь, за твоё доброе сердце,
+                за заботу, за нежность и за то тепло,
+                которое ты даришь окружающим каждый день.
+            </p>
+
+            <p>
+                Ты — человек, рядом с которым мир становится светлее.
+                Твоя улыбка способна согреть даже в самый холодный день,
+                твой голос успокаивает, а твои объятия —
+                это самое уютное место на свете.
+            </p>
+
+            <p>
+                Спасибо за каждую бессонную ночь,
+                за каждое доброе слово, за поддержку,
+                за веру в меня даже тогда, когда я сам в себя не верю.
+                Спасибо за то, что ты учишь меня быть добрым,
+                сильным, искренним и настоящим человеком.
+            </p>
+
+            <p>
+                Ты невероятно талантливая!
+                В твоих руках даже обычные вещи становятся прекрасными.
+                Ты умеешь создавать красоту, рисовать,
+                чувствовать мир глубже других,
+                помогать людям находить гармонию в себе.
+                И твой голос — это отдельное волшебство,
+                которое хочется слушать бесконечно.
+            </p>
+
+            <p>
+                Я хочу, чтобы ты всегда помнила:
+                <span class="highlight">
+                ты достойна самого прекрасного, что есть в этом мире.
+                </span>
+                Пусть в твоей жизни будет как можно больше
+                поводов улыбаться, больше счастливых моментов,
+                исполнения желаний и спокойных, уютных дней.
+            </p>
+
+            <p>
+                Желаю тебе крепкого здоровья, душевного спокойствия,
+                неиссякаемого вдохновения, радости,
+                любви и исполнения самых заветных мечтаний.
+                Пусть все добро, которое ты даришь людям,
+                возвращается к тебе в сто раз больше!
+            </p>
+
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="skills-section">
+        <div class="quote">
+            «Мама — это не просто слово.
+            Мама — это целый мир,
+            в котором всегда есть любовь,
+            тепло и место, куда хочется возвращаться».
+        </div>
 
-    <div class="section-title reveal">
-      <p>МОИ НАВЫКИ</p>
-      <h2>Навыки и проекты</h2>
-    </div>
+        <div class="message">
 
-    <div class="skills-grid">
+            <p>
+                Я очень тебя люблю.
+                Может быть, я не всегда говорю об этом,
+                может быть, иногда забываю обнять или сказать спасибо,
+                но ты всегда в моём сердце.
+            </p>
 
-      <div class="skill-card reveal">
-        <div class="icon">🟡</div>
-        <h3>Яндекс сервисы</h3>
-        <p>
-          Работа с современными сервисами и цифровыми инструментами.
-        </p>
-      </div>
+            <p>
+                Ты — моя самая родная,
+                моя поддержка, моё счастье
+                и один из самых прекрасных людей в моей жизни.
+            </p>
 
-      <div class="skill-card reveal">
-        <div class="icon">🛠️</div>
-        <h3>Tinkercad</h3>
-        <p>
-          Создание 3D-моделей и электронных проектов.
-        </p>
-      </div>
+            <p>
+                Пусть твои глаза всегда сияют от счастья,
+                пусть душа поёт, сердце будет наполнено любовью,
+                а каждый новый день приносит тебе что-то прекрасное.
+            </p>
 
-      <div class="skill-card reveal">
-        <div class="icon">⛏️</div>
-        <h3>Minecraft Education</h3>
-        <p>
-          Образовательные проекты и программирование в Minecraft.
-        </p>
-      </div>
+        </div>
 
-      <div class="skill-card reveal">
-        <div class="icon">🎙️</div>
-        <h3>Навык для Алисы</h3>
-        <p>
-          Разработка собственного голосового помощника.
-        </p>
-      </div>
+        <div class="divider">🌷 ♡ 🌷</div>
 
-      <div class="skill-card reveal">
-        <div class="icon">📱</div>
-        <h3>Thunkable</h3>
-        <p>
-          Создание мобильных приложений без ограничений.
-        </p>
-      </div>
+        <div class="signature">
+            Я тебя очень люблю, мамочка!
+        </div>
 
-      <div class="skill-card reveal">
-        <div class="icon">🤖</div>
-        <h3>Vibe Coding & AI</h3>
-        <p>
-          Использование AI и современных подходов к разработке.
-        </p>
-      </div>
+        <div class="footer">
+            САМЫЕ ТЁПЛЫЕ СЛОВА — ДЛЯ САМОГО РОДНОГО ЧЕЛОВЕКА
+        </div>
 
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="about-section">
-
-    <div class="about-card reveal">
-
-      <div class="about-glow"></div>
-
-      <div class="about-text">
-        <p class="about-label">ОБО МНЕ</p>
-
-        <h2>
-          Изучаю программирование
-          и AI-технологии
-        </h2>
-
-        <p>
-          Мне нравится создавать современные проекты,
-          изучать frontend-разработку, нейросети,
-          мобильные приложения и новые технологии.
-        </p>
-
-        <p>
-          Постоянно развиваюсь, экспериментирую
-          с дизайном, кодом и AI-инструментами.
-        </p>
-      </div>
+        <button class="love-button" onclick="sendHearts()">
+            Нажми — и отправь маме любовь 💕
+        </button>
 
     </div>
 
-  </section>
+</section>
 
-  <!-- CONTACTS -->
-  <section id="contacts" class="contacts-section">
+<script>
+function openCard() {
+    document.getElementById("welcome").style.display = "none";
 
-    <div class="section-title reveal">
-      <p>КОНТАКТЫ</p>
-      <h2>Связаться со мной</h2>
-    </div>
+    const card = document.getElementById("cardSection");
+    card.classList.add("show");
 
-    <div class="contacts-grid">
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
-      <a href="#" class="contact-card reveal">
-        <span>📨</span>
-        <h3>Telegram</h3>
-        <p>@your_telegram</p>
-      </a>
+    sendHearts();
+}
 
-      <a href="#" class="contact-card reveal">
-        <span>💻</span>
-        <h3>GitHub</h3>
-        <p>github.com/yourprofile</p>
-      </a>
+function sendHearts() {
+    const emojis = ["❤️", "💗", "💕", "🌸", "💖", "✨", "🌷"];
 
-      <a href="#" class="contact-card reveal">
-        <span>✉️</span>
-        <h3>Email</h3>
-        <p>your@email.com</p>
-      </a>
+    for (let i = 0; i < 35; i++) {
+        setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.className = "flying-heart";
 
-    </div>
+            heart.innerHTML =
+                emojis[Math.floor(Math.random() * emojis.length)];
 
-  </section>
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (15 + Math.random() * 30) + "px";
+            heart.style.animationDuration = (3 + Math.random() * 3) + "s";
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <p>© 2026 Руснак Максим • AI & Frontend Developer</p>
-  </footer>
+            document.body.appendChild(heart);
 
-  <script src="script.js"></script>
+            setTimeout(() => heart.remove(), 6000);
+        }, i * 100);
+    }
+}
+</script>
+
 </body>
 </html>
